@@ -34,3 +34,9 @@ calibration are separate questions.
 Run `python verify.py` after installing the Lean toolchain pinned in this
 repository. In C19Workspace, run its cache preflight and pass the shared path
 override with `python verify.py --packages=.lake/package-overrides.json`.
+
+## Research preprint
+
+- [Published preprint v1.0](https://doi.org/10.5281/zenodo.25766828) and [concept DOI](https://doi.org/10.5281/zenodo.25766827).
+- [Manuscript archive](paper/README.md).
+- [LeanPool submission #1766](https://github.com/LeanPool/lean-pool/pull/1766) and [exact submitted source](https://github.com/gpartin/lean-pool/tree/f7a588107f7ea4542ffb797bfe828a2b608f0020). The submission was open and unmerged at preprint publication; it does not represent peer review or experimental confirmation.
