@@ -1,0 +1,16 @@
+{
+  "id": 25766828,
+  "doi": "10.5281/zenodo.25766828",
+  "title": "A Jeans-Type Density Instability in a Reciprocal Cubic Lattice: Occupied native histories, a unique static cutoff, and resolved cold-wave dispersion in Lean 4",
+  "repo": "LeanJeansDerivation",
+  "files": {
+    "JeansInstability.pdf": "73cf374608339ae6eb91be6901e11779",
+    "JeansInstability.tex": "b91b009b2fc143f5aa3f71a0c3173d51",
+    "JeansInstability-illustration.png": "9138b6a32ee85ee22a745719a4786eb1"
+  },
+  "url": "https://doi.org/10.5281/zenodo.25766828",
+  "state": "verified_public",
+  "conceptdoi": "10.5281/zenodo.25766827",
+  "license": "cc-by-nc-nd-4.0",
+  "version": "1.0"
+}

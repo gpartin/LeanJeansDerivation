@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,graphicx,hyperref}
+\definecolor{labblue}{HTML}{214761}
+\definecolor{labteal}{HTML}{2D6F73}
+\hypersetup{colorlinks=true,linkcolor=labblue,citecolor=labteal,urlcolor=labteal}
+\setlength{\emergencystretch}{4em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\draft}{\begin{center}\color{labteal}\fbox{\textbf{PREPRINT --- Submitted Lean proof; not peer reviewed}}\end{center}}
+
+\hypersetup{pdftitle={A Jeans-Type Density Instability in a Reciprocal Cubic Lattice},pdfauthor={Greg D. Partin}}
+\title{\textbf{A Jeans-Type Density Instability in a Reciprocal Cubic Lattice}\\[4pt]\large Occupied native histories, a unique static cutoff, and resolved cold-wave dispersion in Lean 4}
+\author{Greg D. Partin\\Emergent Physics Lab, Los Angeles, California, USA\\
+\href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\draft
+\begin{abstract}
+An exact occupied periodic orbit of the centered native update admits two distinct live first-variation responses, one growing and the other bounded and oscillatory. Both have a matter-density witness and a regulator witness. A static determinant polynomial selects a unique positive cutoff for the real growing branch under an admissibility condition. A separate cold-background scaling proves existence of exact centered roots approaching a quartic limiting dispersion. This is a Jeans-type instability within the specified model; no nonlinear gravitational collapse, physical cosmological scale, or empirical confirmation is asserted. The corresponding LeanPool submission is open and under review at publication.
+\end{abstract}
+\noindent\textbf{Keywords:} Jeans instability; reciprocal lattice; occupied background; density response; cold dispersion; Lean 4.
+\section{Native model and scope}
+We use the unchanged reciprocal two-field cubic lattice action, with $\Psi_i,\chi_i\in\C^3$, six face neighbors of weight 2 and twelve edge neighbors of weight 1. For the set $D$ of these 18 nonzero offsets, write
+\begin{align*}
+(\mathcal L f)_i&=\sum_{v\in D}w_v(f_i-f_{i+v}),&
+\rho_{\Psi,i}&=\norm{\Psi_i}^2,\quad \rho_{\chi,i}=\norm{\chi_i}^2,\\
+W_i&=\chi_i\times\Psi_i,&G_i&=(\mathcal L W)_i,\quad H_i=(\mathcal L\chi)_i .
+\end{align*}
+In native units, with vacuum magnitude 19 and equal kinetic weights, the accelerations are
+\begin{align*}
+ A_{\Psi,i}&=-(\rho_{\Psi,i}+\rho_{\chi,i})\Psi_i
+ -\frac{2}{19^2}G_i\times\overline{\chi_i},\\
+ A_{\chi,i}&=-\left[\rho_{\Psi,i}+\frac{3(\rho_{\chi,i}-361)^5}{19^8}\right]\chi_i
+ -\frac{2}{19^2}\overline{\Psi_i}\times G_i-2H_i.
+\end{align*}
+The centered native update is $q_{n+2}=2q_{n+1}-q_n+h^2 A(q_{n+1})$ for either field. Each result below works in its own explicitly prepared sector of this update, not in arbitrary solutions of the nonlinear action. The formalization is a calculation inside a proposed model; no empirical validation of the model follows.
+
+\section{Two responses on one occupied orbit}
+Instead of assuming an attractive fluid force, the development constructs an exact background history \(\mathrm{history}(289,n)\) on the periodic \(12^3\) lattice with time step \(1/19\). Its successive states satisfy the full centered update for every \(n\). Perturbations of the history are differentiated about the unperturbed solution, including both matter and regulator components.
+ 
+The submitted theorem \code{problem\_native\_jeans\_pair} exhibits two different axis modes on that same orbit. For mode 2 (period six) there is a real growth factor \(g>1\) and a live response sequence with matter radial component \(g^n\). For mode 3 (period four), there is a complex multiplier \(z\) with \(|z|^2=1\), \(\operatorname{Re}z<1\), and matter radial component \(\operatorname{Re}(z^n)\), whose magnitude is at most one for all \(n\). Both responses meet the formal predicates \code{DensityWitness} and \code{RegulatorWitness}. The former connects the radial component to the derivative of density in perturbed exact histories; the latter supplies a nonzero regulator response. These are statements about the native first variation, not arbitrary finite perturbations.
+ 
+\section{Cutoff for the real growth branch}
+Let \(b\) be an occupied admissible background, \(k>0\) the spatial symbol parameter, and \(d\) the real temporal determinant parameter in the submitted centered dispersion. The formal determinant contains the coupled radial and phase minors and their carrier cross term. At \(d=0\), it factors into a positive prefactor \(2\gamma b k^2\) on the admissible positive branch and a quadratic cutoff polynomial
+\[
+ P_b(k)=2\gamma b k^2+L_b k+4\,\mathrm{occupation}(b)b\bigl(\mathrm{wellSlope}(b)-1\bigr),
+\]
+where \(\gamma\) and \(L_b\) denote the fixed source-defined coefficient and \code{cutoffLinear}. The proof does not make this polynomial a separately fitted dispersion. For \(\mathrm{Background}(b)\) and \(\mathrm{wellSlope}(b)<1\), the theorem \code{problem\_unstable\_below\_unique\_cutoff} obtains \(k_J>0\) such that \(P_b(k_J)=0\) and
+\[
+ (\exists\,d>0:\det(b,k,d)=0)\quad\Longleftrightarrow\quad k<k_J .
+\]
+This characterizes the positive real temporal root, not every possible mode of the coupled nonlinear system.
+ 
+\section{Resolved cold scaling}
+For small \(s>0\), the submitted cold branch sets
+\[
+ b_s=361-s^2,\qquad A_s=\sqrt{3/19^8}\,s^5,\qquad p_s=\sqrt{A_s}\,\xi.
+\]
+The half axis stencil symbol, divided by \(A_s\), tends to \(6\xi^2\). The exact theorem \code{problem\_resolved\_occupied\_roots\_close} states that for every nonzero \(\xi\) and tolerance \(\epsilon>0\), all sufficiently small positive \(s\) have an admissible background and at least one real \(d\) within \(\epsilon\) of \(\mathrm{jeansParameter}(\xi)\) satisfying
+\[
+ \det\bigl(b_s,\mathrm{axisStencilRate}(p_s)/2,A_s^2 d\bigr)=0 .
+\]
+The normalized limiting expression is established algebraically by \code{problem\_standard\_wave\_form}:
+\[
+  -\mathrm{jeansParameter}(\xi)
+   =\frac{48}{361}\xi^4-\frac43 .
+\]
+In this scaled comparison the sign changes at \(|\xi|=\sqrt{19/6}\); the long-wave side has negative squared comparison frequency, while the quartic term dominates at larger scaled wavenumbers. The functional form resembles the familiar cold quantum Jeans dispersion \cite{comparison}. The coefficients shown here are those of the submitted dimensionless scaling; their identification with measured gravitational constants is not part of the theorem.
+ 
+\section{Interpretation and limitations}
+The key advance is the chain from the unchanged action through an exact occupied orbit, two live responses, an exact determinant cutoff, and a limiting root statement. A root convergence theorem is not a general nonlinear solution convergence theorem. There is no assertion of nonlinear clumping, galaxy formation, cosmological structure, or a measured Jeans length. The results describe an internally mathematical instability and its comparison form.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{JeansInstability-illustration.png}
+\caption{Original mathematical illustration. No experimental data are shown. See the scope notes on the figure.}
+\end{figure}
+\section{Formal source and reproducibility}
+The result is described against \href{https://github.com/LeanPool/lean-pool/pull/1766}{LeanPool submission \#1766}; was open and unmerged at preprint publication. The exact submitted revision is \url{https://github.com/gpartin/lean-pool/tree/f7a588107f7ea4542ffb797bfe828a2b608f0020}. See \href{https://github.com/gpartin/lean-pool/blob/f7a588107f7ea4542ffb797bfe828a2b608f0020/LeanPool/C19JeansInstability/Submission.lean}{\texttt{Submission.lean}} for the public formal statements, and the following immutable source files for the derivation:
+\begin{itemize}
+\item \href{https://github.com/gpartin/lean-pool/blob/f7a588107f7ea4542ffb797bfe828a2b608f0020/LeanPool/C19JeansInstability/Background.lean}{\texttt{Background.lean}}
+\item \href{https://github.com/gpartin/lean-pool/blob/f7a588107f7ea4542ffb797bfe828a2b608f0020/LeanPool/C19JeansInstability/LiveHistory.lean}{\texttt{LiveHistory.lean}}
+\item \href{https://github.com/gpartin/lean-pool/blob/f7a588107f7ea4542ffb797bfe828a2b608f0020/LeanPool/C19JeansInstability/Dispersion.lean}{\texttt{Dispersion.lean}}
+\item \href{https://github.com/gpartin/lean-pool/blob/f7a588107f7ea4542ffb797bfe828a2b608f0020/LeanPool/C19JeansInstability/Cutoff.lean}{\texttt{Cutoff.lean}}
+\item \href{https://github.com/gpartin/lean-pool/blob/f7a588107f7ea4542ffb797bfe828a2b608f0020/LeanPool/C19JeansInstability/ResolvedLimit.lean}{\texttt{ResolvedLimit.lean}}
+\item \href{https://github.com/gpartin/lean-pool/blob/f7a588107f7ea4542ffb797bfe828a2b608f0020/LeanPool/C19JeansInstability/Witness.lean}{\texttt{Witness.lean}}
+\end{itemize}
+Owner repository: \href{https://github.com/gpartin/LeanJeansDerivation/tree/2e951cf3c679f26bfd233023913093be4ff5c7f7}{public owner source}. The owner revision is explicitly recorded in the submitted formalization metadata. The linked Submission.lean file records the submitted public theorem statements for traceability, not an independently verified package. No independent build or experimental validation is claimed by this manuscript.
+ 
+\section*{Declarations}
+AI assistance: ChatGPT and Codex assisted with drafting and formalization. The manuscript and formal source are intended for technical scrutiny; no claim of empirical validation is made. This preprint is not peer reviewed. The LeanPool submission remains under review at publication; subsequent changes may alter the formal source. The text and illustrations are licensed CC BY-NC-ND 4.0.
+\begin{thebibliography}{9}
+\bibitem{comparison} J. T. Mendonça, Wave-kinetic approach to the Schrödinger--Newton equation, New Journal of Physics (2019), equation (20), \href{https://doi.org/10.1088/1367-2630/ab0045}{doi:10.1088/1367-2630/ab0045}.
+\bibitem{native} Greg D. Partin, \href{https://github.com/gpartin/lean-pool/blob/f7a588107f7ea4542ffb797bfe828a2b608f0020/LeanPool/C19JeansInstability/Submission.lean}{formal submission, exact revision}, 2026. Review pending at publication.
+\end{thebibliography}
+\end{document}
