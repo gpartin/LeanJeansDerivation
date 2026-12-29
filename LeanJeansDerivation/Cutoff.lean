@@ -125,6 +125,31 @@ theorem cold_occupation (s : ℝ) : occupation (coldDensity s) = coldAmplitude s
   rw [mul_pow, h]
   ring
 
+/-- The entire weakly occupied family near zero consists of admissible exact backgrounds. -/
+theorem cold_background {s : ℝ} (h₀ : 0 < s) (h₁ : s ≤ 1) : Background (coldDensity s) := by
+  have hs : s^2 ≤ 1 := pow_le_one₀ h₀.le h₁
+  have h₈ : s^8 ≤ 1 := pow_le_one₀ h₀.le h₁
+  have hscale : coldScale^2 = 3/(19:ℝ)^8 := Real.sq_sqrt (by positivity)
+  have hamp : coldAmplitude s^2 ≤ s^2 := by
+    calc
+      _ = (3/(19:ℝ)^8)*s^8*s^2 := by
+        unfold coldAmplitude
+        rw [mul_pow, hscale]
+        ring
+      _ ≤ 1*1*s^2 := by
+        gcongr
+        norm_num
+      _ = _ := by ring
+  constructor
+  · unfold coldDensity
+    linarith
+  · unfold coldDensity
+    linarith [sq_pos_of_pos h₀]
+  · unfold restRate
+    rw [cold_occupation]
+    unfold coldDensity
+    linarith
+
 def scaledRadial (s k d : ℝ) : ℝ :=
   coldAmplitude s*d + (2+gamma*coldAmplitude s^2)*k +
     (30/(19^8*coldScale))*coldDensity s*s^3

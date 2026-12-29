@@ -17,6 +17,7 @@ slow native time is
 
 This is the cold coherent-wave Jeans form. The coefficients come from the C19
 stencil, the occupied action balance, and the native centered time update.
+The growing branch lies below the resolved wave number √(19/6) in this limit.
 The time scale is the carrier-referenced native slow time of this family.
 The comparison is with the cold limit in
 [Mendonça and Bingham](https://doi.org/10.1088/1367-2630/ab0045).

@@ -74,6 +74,26 @@ theorem standard_wave_form (ξ : ℝ) :
   unfold jeansParameter
   ring
 
+/-- The cold branch changes sign at the axis wave number selected by the native coefficients. -/
+theorem cold_wave_cutoff (ξ : ℝ) :
+    0 < jeansParameter ξ ↔ |ξ| < Real.sqrt (19/6) := by
+  have h₀ : 0 ≤ (6:ℝ)*ξ^2 := by positivity
+  have h₁ : Real.sqrt (19/6:ℝ)^2 = 19/6 := Real.sq_sqrt (by norm_num)
+  have h₂ : 0 < Real.sqrt (19/6:ℝ) := Real.sqrt_pos.mpr (by norm_num)
+  unfold jeansParameter
+  constructor
+  · intro h
+    by_contra! hbad
+    have hsq := mul_self_le_mul_self h₂.le hbad
+    have hk : 19 ≤ 6*ξ^2 := by nlinarith [sq_abs ξ]
+    have hk' := mul_self_le_mul_self (show (0:ℝ) ≤ 19 by norm_num) hk
+    nlinarith
+  · intro h
+    have hsq := mul_self_lt_mul_self (abs_nonneg ξ) h
+    have hk : 6*ξ^2 < 19 := by nlinarith [sq_abs ξ]
+    have hk' := mul_self_lt_mul_self h₀ hk
+    nlinarith
+
 /-- A slow clock frequency expressed as a centered temporal symbol. -/
 def slowTemporalSymbol (s ω : ℝ) : ℝ :=
   -ω^2 * Real.sinc (timeStep*coldAmplitude s*ω/2)^2
@@ -170,6 +190,18 @@ theorem resolved_roots_close {ξ ε : ℝ} (hξ : ξ ≠ 0) (hε : 0 < ε) :
   refine ⟨d, ⟨lt_of_le_of_ne hd.1 (by rintro rfl; exact hs₁.ne hz),
     lt_of_le_of_ne hd.2 (by rintro rfl; exact hs₂.ne hz.symm)⟩, ?_⟩
   rw [resolved_symbol_identity hs, cold_determinant_identity, hz, mul_zero]
+
+/-- The roots used in the weak-occupation limit stay on admissible native orbits. -/
+theorem resolved_occupied_roots_close {ξ ε : ℝ} (hξ : ξ ≠ 0) (hε : 0 < ε) :
+    ∀ᶠ s in 𝓝[>] (0:ℝ), Background (coldDensity s) ∧
+      ∃ d ∈ Ioo (jeansParameter ξ-ε) (jeansParameter ξ+ε),
+        determinant (coldDensity s) (axisStencilRate (resolvedPitch s ξ)/2)
+          (coldAmplitude s^2*d) = 0 := by
+  have hsmall : ∀ᶠ s : ℝ in 𝓝[>] (0:ℝ), s < 1 := (gt_mem_nhds (by norm_num : (0:ℝ) < 1)).filter_mono
+    nhdsWithin_le_nhds
+  filter_upwards [resolved_roots_close hξ hε, hsmall, self_mem_nhdsWithin (a := (0:ℝ)) (s := Ioi 0)]
+    with s hroot hs hpos
+  exact ⟨cold_background hpos hs.le, hroot⟩
 
 end
 end C19Jeans

@@ -22,4 +22,6 @@ public import LeanJeansDerivation
 #print axioms C19Jeans.realized_symbol_limit
 #print axioms C19Jeans.slow_temporal_symbol_limit
 #print axioms C19Jeans.resolved_roots_close
+#print axioms C19Jeans.resolved_occupied_roots_close
 #print axioms C19Jeans.standard_wave_form
+#print axioms C19Jeans.cold_wave_cutoff

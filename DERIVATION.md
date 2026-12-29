@@ -48,10 +48,13 @@ profile. Its source and boundary hypotheses differ from this test.
 - `unstable_below_unique_cutoff` gives existence precisely below the
   positive cutoff for the real growing branch. Its spatial argument is the
   native C19 difference symbol, increasing with axis pitch up to π.
-- `resolved_roots_close` encloses roots of the exact centered determinant
-  on the weak-occupation scale. `realized_symbol_limit` uses the native
+- `resolved_occupied_roots_close` encloses roots of the exact centered
+  determinant on the weak-occupation scale and verifies that the family
+  consists of admissible exact backgrounds. `realized_symbol_limit` uses the native
   axis symbol. `slow_temporal_symbol_limit` connects the centered time
   symbol to ordinary frequency squared in slow native time.
+- `cold_wave_cutoff` proves the growing side of the limiting dispersion
+  lies below the resolved axis wave number `√(19/6)`.
 
 ## Red-team checks and scope
 
