@@ -8,8 +8,9 @@ The canonical specification and framework lock have SHA-256
 
 ## Proof design and discovery
 
-C19Workspace's published registry pins C19Core at
-`c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7`. Import
+The original archived proof used C19Core at
+`c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7`. The current Lean 4.37.0
+owner build pins C19Core at `0604380407f4bf6806e378802ae226bcc0826383`. Import
 `polarized_history_exact` for exact occupied histories,
 `native_carrier_removed_pair` for the centered action in the matter
 carrier frame, `polarized_force_derivative` for both live rows,
@@ -79,4 +80,4 @@ profile. Its source and boundary hypotheses differ from this test.
   convergence, macroscopic collapse, or calibration in physical units.
 - No external Poisson solve or empirical cutoff enters the native
   dynamics. The comparison is with the cold coherent-wave dispersion
-  in [Mendonça and Bingham, *Wave-kinetic approach to the Schrödinger–Newton equation*](https://doi.org/10.1088/1367-2630/ab0045).
+  in [J. T. Mendonça, *Wave-kinetic approach to the Schrödinger–Newton equation*, equation (20)](https://doi.org/10.1088/1367-2630/ab0045).
