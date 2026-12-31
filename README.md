@@ -20,7 +20,7 @@ stencil, the occupied action balance, and the native centered time update.
 The growing branch lies below the resolved wave number √(19/6) in this limit.
 The time scale is the carrier-referenced native slow time of this family.
 The comparison is with the cold limit in
-[Mendonça and Bingham](https://doi.org/10.1088/1367-2630/ab0045).
+[J. T. Mendonça, equation (20)](https://doi.org/10.1088/1367-2630/ab0045).
 
 - [Derivation, dependency pins, and scope](DERIVATION.md)
 - [Exact live density witnesses](LeanJeansDerivation/Witness.lean)
@@ -39,4 +39,4 @@ override with `python verify.py --packages=.lake/package-overrides.json`.
 
 - [Published preprint v1.0](https://doi.org/10.5281/zenodo.25766828) and [concept DOI](https://doi.org/10.5281/zenodo.25766827).
 - [Manuscript archive](paper/README.md).
-- [LeanPool submission #1766](https://github.com/LeanPool/lean-pool/pull/1766) and [exact submitted source](https://github.com/gpartin/lean-pool/tree/f7a588107f7ea4542ffb797bfe828a2b608f0020). The submission was open and unmerged at preprint publication; it does not represent peer review or experimental confirmation.
+- [LeanPool accepted proof #1766](https://github.com/LeanPool/lean-pool/pull/1766) and [exact submitted source](https://github.com/gpartin/lean-pool/tree/f7a588107f7ea4542ffb797bfe828a2b608f0020). The submission was open at first publication and was merged on December 31, 2026. [Exact accepted snapshot](https://github.com/LeanPool/lean-pool/tree/76222498eba0d6e26190e2a8743d9516378e78f7/LeanPool/C19JeansInstability); [maintainer backport and scope](LEANPOOL_ACCEPTANCE.md). LeanPool acceptance is not journal peer review or experimental confirmation.

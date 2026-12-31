@@ -25,3 +25,10 @@ public import LeanJeansDerivation
 #print axioms C19Jeans.resolved_occupied_roots_close
 #print axioms C19Jeans.standard_wave_form
 #print axioms C19Jeans.cold_wave_cutoff
+
+-- Reusable cutoff and live-mode lemmas backported from accepted LeanPool source.
+#print axioms C19Jeans.cutoff_factorization
+#print axioms C19Jeans.cutoff_factor_pos
+#print axioms C19Jeans.affine_wave_zero
+#print axioms C19Jeans.matter_density_from_tangent
+#print axioms C19Jeans.ripple_force_derivative
